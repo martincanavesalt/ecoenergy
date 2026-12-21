@@ -3,7 +3,7 @@
 // SITE_URL: dirección pública del sitio, sin barra final. Define las URLs canónicas, el sitemap
 //   y la carpeta base de los archivos. En GitHub Actions se toma de deploy.yml.
 //   - Con el dominio propio: https://www.ecoenergyarg.com
-//   - En GitHub Pages sin dominio: https://martincanavesalt.github.io/ecoenergy
+//   - Para probar en GitHub Pages sin dominio: https://martincanavesalt.github.io/ecoenergy
 //
 // Google Ads / Analytics: dejá vacío lo que todavía no tengas. Los IDs salen de Google Ads >
 //   Objetivos > Conversiones (formato AW-123456789 y una etiqueta tipo AbC-dEfGhIjK).

@@ -22,9 +22,9 @@ jobs:
       - run: npm ci
       - run: npm run build
         env:
-          # Dirección pública del sitio (sin barra final). Cuando ecoenergyarg.com esté comprado y
-          # configurado en Settings > Pages > Custom domain, cambiala por https://www.ecoenergyarg.com
-          SITE_URL: https://martincanavesalt.github.io/ecoenergy
+          # Dirección pública del sitio (sin barra final). Tiene que coincidir con
+          # Settings > Pages > Custom domain (www.ecoenergyarg.com).
+          SITE_URL: https://www.ecoenergyarg.com
           # Google Ads y Analytics: cargalos en Settings > Secrets and variables > Actions > Variables.
           # Si están vacíos el sitio funciona igual, sin medición.
           VITE_GOOGLE_ADS_ID: ${{ vars.GOOGLE_ADS_ID }}

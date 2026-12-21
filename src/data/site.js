@@ -6,10 +6,9 @@ export const site = {
   telefono: '341 585-8527',
   whatsapp: '543415858527',
   instagram: 'ecoenergy.arg',
-  // Cuando el cotizador tenga su subdominio, cambiar por https://calculadora.ecoenergyarg.com/
-  calculadora: 'https://martincanavesalt.github.io/calculosolar/',
-  // Dominio elegido: ecoenergyarg.com. La URL pública real la define SITE_URL al compilar
-  // (ver seo.config.js y .github/workflows/deploy.yml).
+  // Cotizador (repo calculosolar) en su subdominio
+  calculadora: 'https://calculadora.ecoenergyarg.com/',
+  // Dominio propio. La URL pública la define SITE_URL al compilar (seo.config.js y deploy.yml).
   dominio: 'ecoenergyarg.com',
   ciudad: 'Funes',
   provincia: 'Santa Fe',
