@@ -25,12 +25,13 @@ jobs:
           # Dirección pública del sitio (sin barra final). Tiene que coincidir con
           # Settings > Pages > Custom domain (www.ecoenergyarg.com).
           SITE_URL: https://www.ecoenergyarg.com
-          # Google Ads y Analytics: cargalos en Settings > Secrets and variables > Actions > Variables.
-          # Si están vacíos el sitio funciona igual, sin medición.
-          VITE_GOOGLE_ADS_ID: ${{ vars.GOOGLE_ADS_ID }}
-          VITE_GOOGLE_ADS_CONV_WHATSAPP: ${{ vars.GOOGLE_ADS_CONV_WHATSAPP }}
-          VITE_GOOGLE_ADS_CONV_FORM: ${{ vars.GOOGLE_ADS_CONV_FORM }}
-          VITE_GOOGLE_ADS_CONV_LLAMADA: ${{ vars.GOOGLE_ADS_CONV_LLAMADA }}
+          # Google Ads: cuenta y etiquetas de conversión (Objetivos > Conversiones).
+          # No son secretos: el navegador los ve igual al cargar la página.
+          VITE_GOOGLE_ADS_ID: AW-957609606
+          VITE_GOOGLE_ADS_CONV_WHATSAPP: DxddCJXTg9EdEIbtz8gD
+          VITE_GOOGLE_ADS_CONV_FORM: eHejCN3Wg9EdEIbtz8gD
+          VITE_GOOGLE_ADS_CONV_LLAMADA: -9qnCNrWg9EdEIbtz8gD
+          # Google Analytics 4 y Search Console (opcionales): Settings > Secrets and variables > Actions > Variables
           VITE_GA4_ID: ${{ vars.GA4_ID }}
           GOOGLE_SITE_VERIFICATION: ${{ vars.GOOGLE_SITE_VERIFICATION }}
       - uses: actions/upload-pages-artifact@v3
