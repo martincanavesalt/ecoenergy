@@ -1,4 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Inter:wght@400;600&display=swap');
 
 :root {
   --verde: #4e7d43;  /* verde del logo #639157, un poco más oscuro para contraste */
@@ -91,7 +90,41 @@ a { color: var(--verde); }
 .form input:focus { outline: 2px solid var(--verde); border-color: transparent; }
 
 .footer { background: var(--tinta); color: #b9c6bf; padding: 2rem 0; font-size: .9rem; }
-.footer .container { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .5rem; }
+.footer a { color: #e7f3ec; }
+.footer__grilla { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 2rem; padding-top: 1rem; }
+.footer__grilla nav { display: grid; gap: .4rem; align-content: start; }
+.footer__grilla p { margin-bottom: .4rem; }
+.footer__marca, .footer__titulo { font-family: 'Outfit', sans-serif; color: #fff; font-weight: 700; font-size: 1.05rem; }
+.footer__legal { margin-top: 1.6rem; padding-top: 1rem; border-top: 1px solid rgb(255 255 255 / .1); font-size: .85rem; }
+
+/* Destacados */
+.destacados { background: var(--verde); color: #e7f3ec; padding: 1.6rem 0; }
+.destacados__grilla { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; text-align: center; }
+.destacado strong { display: block; font-family: 'Outfit', sans-serif; font-size: 1.7rem; color: var(--sol); }
+.destacado span { font-size: .95rem; }
+
+/* Paquetes y páginas de servicio */
+.grilla--3 { grid-template-columns: repeat(3, 1fr); }
+.paquete { display: flex; flex-direction: column; }
+.paquete .btn { margin-top: auto; align-self: flex-start; }
+.paquete .ideal { margin-bottom: 1rem; }
+.paquete__potencia { display: inline-block; align-self: flex-start; background: var(--fondo-alt); color: var(--verde-osc); font-weight: 700; font-size: .85rem; padding: .2rem .7rem; border-radius: 999px; margin-bottom: .6rem; }
+.btn--chico-borde { padding: .55rem 1.1rem; font-size: .92rem; }
+.mas { display: inline-block; margin-top: .8rem; font-weight: 600; text-decoration: none; }
+.mas:hover { text-decoration: underline; }
+.tarjeta__h2 { font-size: 1.2rem; margin-bottom: .5rem; }
+.incluye { list-style: none; display: grid; gap: .6rem; }
+.incluye li { padding-left: 1.8rem; position: relative; font-weight: 600; color: var(--tinta); }
+.incluye li::before { content: '✓'; position: absolute; left: 0; color: var(--verde); font-weight: 800; }
+.financiacion { margin-top: 1.4rem; font-weight: 600; }
+.hero__nota { margin-top: 1rem; font-size: .92rem; font-weight: 600; color: var(--verde-osc); }
+.migas { padding-top: 1rem; font-size: .9rem; }
+.migas a { text-decoration: none; }
+
+/* Testimonio */
+.testimonio { display: grid; grid-template-columns: 1.2fr 1fr; gap: 2.5rem; align-items: center; }
+.testimonio p + p { margin-top: .8rem; }
+.testimonio__video iframe { display: block; width: 100%; max-width: 380px; height: 600px; border: 0; border-radius: var(--radio); background: #fff; margin-inline: auto; }
 
 .wa-flotante { position: fixed; right: 20px; bottom: 20px; width: 58px; height: 58px; border-radius: 50%; background: #25d366; color: #fff; display: grid; place-items: center; box-shadow: 0 6px 20px rgb(0 0 0 / .2); z-index: 20; }
 
@@ -111,15 +144,15 @@ a { color: var(--verde); }
 
 /* Responsive */
 @media (max-width: 900px) {
-  .grilla--4, .pasos { grid-template-columns: repeat(2, 1fr); }
-  .hero__inner, .contacto { grid-template-columns: 1fr; }
+  .grilla--4, .grilla--3, .pasos, .destacados__grilla { grid-template-columns: repeat(2, 1fr); }
+  .hero__inner, .contacto, .testimonio, .footer__grilla { grid-template-columns: 1fr; }
   .menu-btn { display: block; }
   .carrusel__item { flex-basis: calc((100% - 1.2rem) / 2); }
   .nav { display: none; position: absolute; top: 72px; left: 0; right: 0; background: var(--fondo); flex-direction: column; padding: 1.2rem; border-bottom: 1px solid var(--borde); }
   .nav--abierto { display: flex; }
 }
 @media (max-width: 560px) {
-  .grilla--4, .grilla--2, .pasos { grid-template-columns: 1fr; }
+  .grilla--4, .grilla--3, .grilla--2, .pasos { grid-template-columns: 1fr; }
   .seccion { padding: 56px 0; }
   .carrusel__item { flex-basis: 100%; min-width: 0; }
   .carrusel__flecha--izq { left: 4px; }

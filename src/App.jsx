@@ -10,20 +10,42 @@ import {
   Contacto,
   Footer,
   WhatsAppFlotante,
+  Destacados,
+  Paquetes,
+  Testimonio,
+  ContenidoPagina,
+  Migas,
 } from './components/Secciones'
+import { paginaPorRuta } from './data/paginas'
+import { preguntas } from './data/site'
 
-export default function App() {
+// "ruta" llega desde el HTML generado (data-ruta en #root) o desde el prerender.
+export default function App({ ruta = '/' }) {
+  const pagina = paginaPorRuta(ruta)
+  const esInicio = pagina.tipo === 'inicio'
+
   return (
     <>
       <Header />
       <main>
-        <Hero />
-        <Beneficios />
-        <Servicios />
+        {!esInicio && <Migas pagina={pagina} />}
+        <Hero pagina={esInicio ? undefined : pagina} />
+        <Destacados />
+        {esInicio ? (
+          <>
+            <Beneficios />
+            <Servicios />
+          </>
+        ) : (
+          <ContenidoPagina pagina={pagina} />
+        )}
+        <Paquetes />
+        <Testimonio />
         <Carrusel />
         <ComoTrabajamos />
         <Calculadora />
-        <Preguntas />
+        <Preguntas items={esInicio ? preguntas : pagina.faqs} />
+        {!esInicio && <Servicios />}
         <Contacto />
       </main>
       <Footer />

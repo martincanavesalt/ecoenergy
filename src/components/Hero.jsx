@@ -1,28 +1,41 @@
 import { site, waLink } from '../data/site'
 
-export default function Hero() {
+// Sin "pagina" muestra la portada; con "pagina" usa el título y la intro de esa página de servicio o zona.
+export default function Hero({ pagina }) {
+  const mensaje = pagina?.etiqueta
+    ? `Hola Ecoenergy! Quiero pedir un presupuesto (${pagina.etiqueta}).`
+    : undefined
   return (
     <section id="inicio" className="hero">
       <div className="container hero__inner">
         <div>
-          <p className="etiqueta">{site.zona}</p>
-          <h1>
-            El sol ya está en tu techo.
-            <br />
-            <span className="resaltado">Empezá a aprovecharlo.</span>
-          </h1>
+          <p className="etiqueta">{pagina?.etiqueta || `Paneles solares en ${site.zona}`}</p>
+          {pagina?.h1 ? (
+            <h1>{pagina.h1}</h1>
+          ) : (
+            <h1>
+              Paneles solares en Rosario, Funes y Roldán.
+              <br />
+              <span className="resaltado">El sol ya está en tu techo.</span>
+            </h1>
+          )}
           <p className="hero__texto">
-            Diseñamos e instalamos sistemas de energía solar a medida. Presupuesto y proyecto{' '}
-            <strong>sin cargo</strong>.
+            {pagina?.intro || (
+              <>
+                Diseñamos e instalamos sistemas de energía solar on-grid, híbridos con baterías y off-grid. Bajá hasta un 50% tu
+                factura de luz. Presupuesto y proyecto <strong>sin cargo</strong>.
+              </>
+            )}
           </p>
           <div className="hero__acciones">
-            <a className="btn" href={waLink()} target="_blank" rel="noreferrer">
-              Escribinos por WhatsApp
+            <a className="btn" href={waLink(mensaje)} target="_blank" rel="noreferrer" data-ubicacion="hero">
+              Pedir presupuesto por WhatsApp
             </a>
-            <a className="btn btn--borde" href="#calculadora">
+            <a className="btn btn--borde" href={site.calculadora} target="_blank" rel="noopener" data-evento="calculadora">
               Calculá tu ahorro
             </a>
           </div>
+          <p className="hero__nota">Cuotas fijas en pesos con tarjeta · Instalación llave en mano</p>
         </div>
 
         <PanelIlustracion />

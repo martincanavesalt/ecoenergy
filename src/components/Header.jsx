@@ -2,12 +2,13 @@ import { useState } from 'react'
 import { site, waLink } from '../data/site'
 import logoIcono from '../assets/logo-icono.png'
 import logoTexto from '../assets/logo-texto.png'
+import { enlace } from '../lib/rutas'
 
 const links = [
   { href: '#servicios', label: 'Servicios' },
+  { href: '#sistemas', label: 'Sistemas' },
   { href: '#trabajos', label: 'Trabajos' },
   { href: '#como-trabajamos', label: 'Cómo trabajamos' },
-  { href: '#calculadora', label: 'Calculadora' },
   { href: '#preguntas', label: 'Preguntas' },
   { href: '#contacto', label: 'Contacto' },
 ]
@@ -18,9 +19,9 @@ export default function Header() {
   return (
     <header className="header">
       <div className="container header__inner">
-        <a href="#inicio" className="logo" aria-label={`${site.nombre} - inicio`}>
-          <img src={logoIcono} alt="" className="logo__icono" />
-          <img src={logoTexto} alt={`${site.nombre} - Energías Renovables`} className="logo__texto" />
+        <a href={enlace('/')} className="logo" aria-label={`${site.nombre} - inicio`}>
+          <img src={logoIcono} alt="" className="logo__icono" width="51" height="48" />
+          <img src={logoTexto} alt={`${site.nombre} - Energías Renovables`} className="logo__texto" width="112" height="34" />
         </a>
 
         <button
@@ -34,11 +35,11 @@ export default function Header() {
 
         <nav className={`nav ${abierto ? 'nav--abierto' : ''}`}>
           {links.map((l) => (
-            <a key={l.href} href={l.href} onClick={() => setAbierto(false)}>
+            <a key={l.href} href={enlace('/') + l.href} onClick={() => setAbierto(false)}>
               {l.label}
             </a>
           ))}
-          <a className="btn btn--chico" href={waLink()} target="_blank" rel="noreferrer">
+          <a className="btn btn--chico" href={waLink()} target="_blank" rel="noreferrer" data-ubicacion="menu">
             Pedir presupuesto
           </a>
         </nav>
