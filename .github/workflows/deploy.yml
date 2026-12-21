@@ -27,10 +27,10 @@ jobs:
           SITE_URL: https://www.ecoenergyarg.com
           # Google Ads: cuenta y etiquetas de conversión (Objetivos > Conversiones).
           # No son secretos: el navegador los ve igual al cargar la página.
-          VITE_GOOGLE_ADS_ID: AW-957609606
-          VITE_GOOGLE_ADS_CONV_WHATSAPP: DxddCJXTg9EdEIbtz8gD
-          VITE_GOOGLE_ADS_CONV_FORM: eHejCN3Wg9EdEIbtz8gD
-          VITE_GOOGLE_ADS_CONV_LLAMADA: -9qnCNrWg9EdEIbtz8gD
+          VITE_GOOGLE_ADS_ID: AW-18647487931
+          VITE_GOOGLE_ADS_CONV_WHATSAPP: B0mSCO_rhtEdELur6LtF
+          VITE_GOOGLE_ADS_CONV_FORM: OOyfCPXrhtEdELur6LtF
+          VITE_GOOGLE_ADS_CONV_LLAMADA: 1QlQCPLrhtEdELur6LtF
           # Google Analytics 4 y Search Console (opcionales): Settings > Secrets and variables > Actions > Variables
           VITE_GA4_ID: ${{ vars.GA4_ID }}
           GOOGLE_SITE_VERIFICATION: ${{ vars.GOOGLE_SITE_VERIFICATION }}
