@@ -69,7 +69,7 @@ export const pasos = [
 export const preguntas = [
   {
     p: '¿Cuánto sale instalar paneles solares?',
-    r: 'Los sistemas llave en mano van desde USD 1.280 (backup básico) hasta USD 11.870 (trifásico Deye 10 kW), con instalación, capacitación y posventa incluidas. Podés pagar en efectivo o en 6, 12 o 24 cuotas fijas en pesos con tarjeta de crédito. Los precios pueden variar sin previo aviso.',
+    r: 'Los sistemas llave en mano van desde USD 1.280 (backup básico) hasta USD 9.970 (trifásico Deye 10 kW), con instalación, capacitación y posventa incluidas. Podés pagar en efectivo o en 6, 12 o 24 cuotas fijas en pesos con tarjeta de crédito. Los precios pueden variar sin previo aviso.',
   },
   {
     p: '¿Cuánto cuesta el presupuesto?',
@@ -101,7 +101,7 @@ export const destacados = [
   { valor: '6 a 8 años', texto: 'de amortización estimada' },
 ]
 
-// Los 6 sistemas llave en mano con precio (presupuestos de Ecoenergy, diciembre 2026).
+// Los sistemas llave en mano con precio (presupuestos de Ecoenergy, diciembre 2026).
 // Para cambiar un precio o una cuota, editá este listado: se actualizan el banner, la calculadora y las tarjetas.
 // "cuotas" son los valores de las imágenes; si un sistema no las tiene, se calculan con "recargoCuotas".
 export const kits = [
@@ -156,29 +156,16 @@ export const kits = [
   },
   {
     id: 5,
-    nombre: 'Trifásico marca Ecológica',
-    potencia: '8,2 kW trifásico',
-    precio: 9800,
-    paneles: 10,
-    panelW: 600,
-    fase: 'tri',
-    nuevo: true,
-    detalle: 'Sistema híbrido trifásico de 8,2 kW con 6.000 Wp de paneles y respaldo en litio para cortes y uso nocturno.',
-    incluye: ['10 paneles de 600 W', 'Batería de litio 5,12 kWh', 'Inversor Ecológica 8,2 kW', 'Estructura y protecciones'],
-    cuotas: { 6: 1913, 12: 1092, 24: 695 },
-  },
-  {
-    id: 6,
     nombre: 'Trifásico marca Deye',
     potencia: '10 kW trifásico',
-    precio: 11870,
+    precio: 9970,
     paneles: 12,
     panelW: 620,
     fase: 'tri',
     nuevo: true,
     detalle: 'Sistema llave en mano de 7.440 Wp con paneles bifaciales N-TopCon y respaldo en litio.',
     incluye: ['12 paneles bifaciales 620 W', 'Batería de litio Deye 5,12 kWh', 'Inversor Deye 10 kW', 'Estructura y protecciones'],
-    cuotas: { 6: 2318, 12: 1323, 24: 841 },
+    cuotas: null, // precio nuevo (USD 9.970): las cuotas salen de recargoCuotas
   },
 ]
 
@@ -187,8 +174,8 @@ export const kits = [
 export const recargoCuotas = { 6: 0.1952, 12: 0.1114, 24: 0.0709 }
 
 // Precio de cada panel que se suma a un sistema (USD, instalado) y cuántos se pueden sumar.
-// Mientras esté en null, la calculadora deja sumar paneles pero el adicional se cotiza por WhatsApp.
-export const panelExtra = { precioUSD: null, maximo: 4 }
+// Si se pone en null, la calculadora deja sumar paneles pero el adicional se cotiza por WhatsApp.
+export const panelExtra = { precioUSD: 400, maximo: 4 }
 
 // Supuestos de la calculadora: horas de sol pico promedio en la zona y rendimiento del sistema.
 // Con 4,5 h y 80%, 1 kWp genera unos 216 kWh por bimestre.

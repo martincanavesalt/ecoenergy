@@ -4,7 +4,7 @@
 const faqGenerales = [
   {
     p: '¿Cuánto sale instalar paneles solares?',
-    r: 'Los sistemas llave en mano van desde USD 1.280 (backup básico) hasta USD 11.870 (trifásico Deye 10 kW), con instalación, capacitación y posventa incluidas. Podés pagar en efectivo o en 6, 12 o 24 cuotas fijas en pesos con tarjeta de crédito. Los precios pueden variar sin previo aviso.',
+    r: 'Los sistemas llave en mano van desde USD 1.280 (backup básico) hasta USD 9.970 (trifásico Deye 10 kW), con instalación, capacitación y posventa incluidas. Podés pagar en efectivo o en 6, 12 o 24 cuotas fijas en pesos con tarjeta de crédito. Los precios pueden variar sin previo aviso.',
   },
   {
     p: '¿Cuánto cuesta el presupuesto?',
@@ -81,7 +81,7 @@ export const paginas = [
       {
         titulo: 'Monofásico o trifásico',
         texto:
-          'Instalamos inversores híbridos monofásicos de 6,5 kW y 10 kW, y trifásicos de 8,2 kW y 10 kW, con paneles de 450 W a 620 W y baterías de litio de 5,12 kWh ampliables.',
+          'Instalamos inversores híbridos monofásicos de 6,5 kW y 10 kW, y trifásicos Deye de 10 kW, con paneles de 450 W a 620 W y baterías de litio de 5,12 kWh ampliables.',
       },
       {
         titulo: 'Escalable a tu ritmo',
