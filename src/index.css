@@ -162,27 +162,9 @@ a { color: var(--verde); }
   .banner { padding: 1.8rem; }
 }
 
-/* Banner de precios (arriba de todo) */
-.precios-banner { background: var(--verde-osc); color: #e7f3ec; padding: 28px 0 22px; }
-.precios-banner__texto { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: .4rem 2rem; margin-bottom: 1rem; }
-.precios-banner h2 { color: #fff; font-size: clamp(1.35rem, 3vw, 1.9rem); margin: 0; max-width: 34rem; }
-.precios-banner__texto p { max-width: 30rem; font-size: .98rem; }
-.precios-banner strong { color: var(--sol); }
-.precios-banner__tira { display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: .4rem; }
-.precios-banner__img:first-child { margin-left: auto; }
-.precios-banner__img:last-child { margin-right: auto; }
-.precios-banner__img { flex: 0 0 auto; scroll-snap-align: center; border: 0; padding: 0; background: none; cursor: zoom-in; border-radius: 12px; overflow: hidden; box-shadow: 0 8px 24px rgb(0 0 0 / .25); transition: transform .15s; }
-.precios-banner__img:hover { transform: translateY(-3px); }
-.precios-banner__img img { display: block; height: clamp(380px, 58vh, 560px); width: auto; }
-.precios-banner__aviso { margin-top: .6rem; font-size: .85rem; text-align: center; opacity: .85; }
-.visor { border: 0; padding: 0; background: transparent; max-width: 96vw; max-height: 96vh; margin: auto; }
-.visor::backdrop { background: rgb(10 20 14 / .85); }
-.visor img { display: block; max-height: calc(96vh - 56px); max-width: 96vw; width: auto; border-radius: 10px; }
-.visor__barra { display: flex; justify-content: center; align-items: center; gap: .8rem; padding-top: .6rem; color: #fff; }
-.visor__barra button { width: 40px; height: 40px; border-radius: 50%; border: 0; background: var(--sol); color: var(--tinta); font-size: 1.3rem; cursor: pointer; }
-
 /* Calculadora del hero */
 .hero__inner { grid-template-columns: 1fr 1fr; align-items: start; }
+.hero:has(.calc) { padding-top: 28px; }
 .calc { background: #fff; border: 1px solid var(--borde); border-radius: 20px; padding: 1.4rem; box-shadow: 0 12px 32px rgb(23 34 28 / .08); display: grid; gap: .9rem; }
 .calc__titulo { font: 800 1.35rem 'Outfit', sans-serif; color: var(--tinta); }
 .calc__preguntas { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; }
@@ -245,5 +227,4 @@ a { color: var(--verde); }
   .calc__preguntas { grid-template-columns: 1fr; }
   .calc__pago button { font-size: .8rem; }
   .calc__precio strong { font-size: 1.9rem; }
-  .precios-banner__img img { height: 62vh; max-height: 520px; }
 }

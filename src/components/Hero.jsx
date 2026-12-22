@@ -9,6 +9,8 @@ export default function Hero({ pagina }) {
   return (
     <section id="inicio" className="hero">
       <div className="container hero__inner">
+        <CalculadoraHero />
+
         <div>
           <p className="etiqueta">{pagina?.etiqueta || `Paneles solares en ${site.zona}`}</p>
           {pagina?.h1 ? (
@@ -39,7 +41,6 @@ export default function Hero({ pagina }) {
           <p className="hero__nota">Cuotas fijas en pesos con tarjeta de crédito, todos los bancos · Los precios pueden variar sin previo aviso</p>
         </div>
 
-        <CalculadoraHero />
       </div>
     </section>
   )
