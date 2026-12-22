@@ -179,7 +179,7 @@ export const panelExtra = { precioUSD: 400, maximo: 4 }
 
 // Supuestos de la calculadora: horas de sol pico promedio en la zona y rendimiento del sistema.
 // Con 4,5 h y 80%, 1 kWp genera unos 216 kWh por bimestre.
-export const solar = { horasSol: 4.5, rendimiento: 0.8, coberturaObjetivo: 0.5 }
+export const solar = { horasSol: 4.5, rendimiento: 0.8, coberturaObjetivo: 0.5, ahorroMaximo: 0.5 }
 
 export const avisoPrecios =
   'Los precios pueden variar sin previo aviso. Incluyen equipos, materiales, instalación, capacitación de uso y servicio posventa. ' +

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { kits, panelExtra, waLink } from '../data/site'
+import { kits, panelExtra, solar, waLink } from '../data/site'
 import { planes, usd, pesos, fmt, kwp, kwhPorKwpBimestre, precioEfectivo, valorCuota, sugerirKit, cobertura, extraSinPrecio } from '../lib/precios'
 
 const soloDigitos = (v) => v.replace(/\D/g, '').slice(0, 9)
@@ -25,7 +25,8 @@ export default function CalculadoraHero() {
   const cuota = plan === 'efectivo' ? null : valorCuota(kit, plan, opciones)
   const cubre = cobertura(kit, paneles, consumo)
   const generacion = paneles ? kwp(kit, paneles) * kwhPorKwpBimestre : 0
-  const ahorro = monto && consumo && paneles ? (monto * Math.min(generacion, consumo)) / consumo : 0
+  // Ahorro mostrado con tope en solar.ahorroMaximo (50%): lo que promete la web, "hasta 50% menos en tu factura"
+  const ahorro = monto && cubre ? monto * Math.min(cubre / 100, solar.ahorroMaximo) : 0
   const sinPrecio = extraSinPrecio(extra)
 
   const elegirKit = (id) => {
@@ -132,8 +133,8 @@ export default function CalculadoraHero() {
 
         {cubre !== null && (
           <p className="calc__cobertura">
-            Genera unos <strong>{fmt(generacion)} kWh por bimestre</strong>: cerca del {cubre}% de tu consumo
-            {ahorro > 0 && <> · ahorro estimado <strong>{pesos(ahorro)}</strong> por bimestre</>}.
+            Genera unos <strong>{fmt(generacion)} kWh por bimestre</strong>
+            {ahorro > 0 && <> · ahorro estimado de hasta <strong>{pesos(ahorro)}</strong> por bimestre</>}.
           </p>
         )}
       </div>
