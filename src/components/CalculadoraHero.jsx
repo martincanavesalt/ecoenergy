@@ -161,7 +161,8 @@ export default function CalculadoraHero() {
         )}
       </div>
 
-      <a className="btn calc__cta" href={waLink(mensaje)} target="_blank" rel="noreferrer" data-ubicacion="calculadora-hero">
+      <a className="btn calc__cta" href={waLink(mensaje)} target="_blank" rel="noreferrer" data-ubicacion="calculadora-hero"
+        data-evento="quiero-equipo" data-kit={kit.id} data-pago={plan === 'efectivo' ? 'efectivo' : `${plan} cuotas`}>
         Quiero este equipo
       </a>
       <p className="calc__aviso">

@@ -19,6 +19,11 @@ export const tracking = {
   conversionFormulario: process.env.VITE_GOOGLE_ADS_CONV_FORM || '',
   // Etiqueta de la conversión "Llamada" (clics en el teléfono)
   conversionLlamada: process.env.VITE_GOOGLE_ADS_CONV_LLAMADA || '',
+  // Etiqueta de la conversión "Quiero este equipo" (botón de la calculadora del inicio). Opcional:
+  // si está vacía, esos clics igual cuentan como conversión de WhatsApp.
+  conversionEquipo: process.env.VITE_GOOGLE_ADS_CONV_EQUIPO || '',
+  // Píxel de Meta (Facebook / Instagram), solo el número. Opcional.
+  metaPixelId: process.env.VITE_META_PIXEL_ID || '',
   // Google Analytics 4 (opcional), formato G-XXXXXXX
   ga4Id: process.env.VITE_GA4_ID || '',
   // Google Search Console: código de verificación por meta tag (opcional)
