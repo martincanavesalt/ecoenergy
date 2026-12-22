@@ -81,7 +81,7 @@ export const paginas = [
       {
         titulo: 'Monofásico o trifásico',
         texto:
-          'Instalamos inversores híbridos monofásicos de 6,5 kW y 10 kW, y trifásicos de 8,2 kW y 10 kW, con paneles de 450 W a 620 W y baterías de litio de 5,12 kWh ampliables.',
+          'Instalamos inversores híbridos monofásicos de 6,5 kW y 10 kW, y trifásicos Deye de 10 kW, con paneles de 450 W a 620 W y baterías de litio de 5,12 kWh ampliables.',
       },
       {
         titulo: 'Escalable a tu ritmo',

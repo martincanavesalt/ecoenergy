@@ -101,7 +101,7 @@ export const destacados = [
   { valor: '6 a 8 años', texto: 'de amortización estimada' },
 ]
 
-// Los 6 sistemas llave en mano con precio (presupuestos de Ecoenergy, diciembre 2026).
+// Los sistemas llave en mano con precio (presupuestos de Ecoenergy, diciembre 2026).
 // Para cambiar un precio o una cuota, editá este listado: se actualizan el banner, la calculadora y las tarjetas.
 // "cuotas" son los valores de las imágenes; si un sistema no las tiene, se calculan con "recargoCuotas".
 export const kits = [
@@ -156,19 +156,6 @@ export const kits = [
   },
   {
     id: 5,
-    nombre: 'Trifásico marca Ecológica',
-    potencia: '8,2 kW trifásico',
-    precio: 9800,
-    paneles: 10,
-    panelW: 600,
-    fase: 'tri',
-    nuevo: true,
-    detalle: 'Sistema híbrido trifásico de 8,2 kW con 6.000 Wp de paneles y respaldo en litio para cortes y uso nocturno.',
-    incluye: ['10 paneles de 600 W', 'Batería de litio 5,12 kWh', 'Inversor Ecológica 8,2 kW', 'Estructura y protecciones'],
-    cuotas: { 6: 1913, 12: 1092, 24: 695 },
-  },
-  {
-    id: 6,
     nombre: 'Trifásico marca Deye',
     potencia: '10 kW trifásico',
     precio: 11870,
@@ -187,8 +174,8 @@ export const kits = [
 export const recargoCuotas = { 6: 0.1952, 12: 0.1114, 24: 0.0709 }
 
 // Precio de cada panel que se suma a un sistema (USD, instalado) y cuántos se pueden sumar.
-// Mientras esté en null, la calculadora deja sumar paneles pero el adicional se cotiza por WhatsApp.
-export const panelExtra = { precioUSD: null, maximo: 4 }
+// Si se pone en null, la calculadora deja sumar paneles pero el adicional se cotiza por WhatsApp.
+export const panelExtra = { precioUSD: 400, maximo: 4 }
 
 // Supuestos de la calculadora: horas de sol pico promedio en la zona y rendimiento del sistema.
 // Con 4,5 h y 80%, 1 kWp genera unos 216 kWh por bimestre.

@@ -35,7 +35,7 @@ export default function Hero({ pagina }) {
               Pedir presupuesto por WhatsApp
             </a>
             <a className="btn btn--borde" href="#sistemas">
-              Ver los 6 sistemas con precio
+              Ver los sistemas con precio
             </a>
           </div>
           <p className="hero__nota">Cuotas fijas en pesos con tarjeta de crédito, todos los bancos · Los precios pueden variar sin previo aviso</p>
