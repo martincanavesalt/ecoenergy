@@ -69,7 +69,7 @@ export const pasos = [
 export const preguntas = [
   {
     p: '¿Cuánto sale instalar paneles solares?',
-    r: 'Los sistemas llave en mano van desde USD 1.280 (backup básico) hasta USD 11.870 (trifásico Deye 10 kW), con instalación, capacitación y posventa incluidas. Podés pagar en efectivo o en 6, 12 o 24 cuotas fijas en pesos con tarjeta de crédito. Los precios pueden variar sin previo aviso.',
+    r: 'Los sistemas llave en mano van desde USD 1.280 (backup básico) hasta USD 9.970 (trifásico Deye 10 kW), con instalación, capacitación y posventa incluidas. Podés pagar en efectivo o en 6, 12 o 24 cuotas fijas en pesos con tarjeta de crédito. Los precios pueden variar sin previo aviso.',
   },
   {
     p: '¿Cuánto cuesta el presupuesto?',
@@ -158,14 +158,14 @@ export const kits = [
     id: 5,
     nombre: 'Trifásico marca Deye',
     potencia: '10 kW trifásico',
-    precio: 11870,
+    precio: 9970,
     paneles: 12,
     panelW: 620,
     fase: 'tri',
     nuevo: true,
     detalle: 'Sistema llave en mano de 7.440 Wp con paneles bifaciales N-TopCon y respaldo en litio.',
     incluye: ['12 paneles bifaciales 620 W', 'Batería de litio Deye 5,12 kWh', 'Inversor Deye 10 kW', 'Estructura y protecciones'],
-    cuotas: { 6: 2318, 12: 1323, 24: 841 },
+    cuotas: null, // precio nuevo (USD 9.970): las cuotas salen de recargoCuotas
   },
 ]
 
