@@ -3,12 +3,16 @@
 
 const faqGenerales = [
   {
+    p: '¿Cuánto sale instalar paneles solares?',
+    r: 'Los sistemas llave en mano van desde USD 1.280 (backup básico) hasta USD 11.870 (trifásico Deye 10 kW), con instalación, capacitación y posventa incluidas. Podés pagar en efectivo o en 6, 12 o 24 cuotas fijas en pesos con tarjeta de crédito. Los precios pueden variar sin previo aviso.',
+  },
+  {
     p: '¿Cuánto cuesta el presupuesto?',
     r: 'Nada. El presupuesto y el proyecto son gratuitos y sin compromiso.',
   },
   {
     p: '¿Se puede pagar en cuotas?',
-    r: 'Sí. Ofrecemos cuotas fijas en pesos con tarjeta de crédito, en 6, 12 o 24 cuotas.',
+    r: 'Sí. Ofrecemos cuotas fijas en pesos con tarjeta de crédito vía Getnet (todos los bancos), en 6, 12 o 24 cuotas.',
   },
   {
     p: '¿Funciona en días nublados?',
@@ -22,7 +26,7 @@ export const paginas = [
     tipo: 'inicio',
     titulo: 'Paneles solares en Rosario, Funes y Roldán | Ecoenergy',
     descripcion:
-      'Instalación de paneles solares y sistemas híbridos con baterías en Rosario, Funes y Roldán. Bajá hasta 50% tu factura. Presupuesto sin cargo y cuotas fijas en pesos.',
+      '¿Cuánto sale instalar paneles solares? Sistemas llave en mano desde USD 1.280 en Rosario, Funes y Roldán, en efectivo o en 6, 12 y 24 cuotas fijas en pesos. Calculá tu equipo y tu precio.',
   },
   {
     ruta: '/energia-solar-on-grid/',

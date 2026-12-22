@@ -1,6 +1,7 @@
 import Header from './components/Header'
 import Hero from './components/Hero'
 import Carrusel from './components/Carrusel'
+import BannerPrecios from './components/BannerPrecios'
 import {
   Beneficios,
   Servicios,
@@ -28,6 +29,7 @@ export default function App({ ruta = '/' }) {
     <>
       <Header />
       <main>
+        <BannerPrecios />
         {!esInicio && <Migas pagina={pagina} />}
         <Hero pagina={esInicio ? undefined : pagina} />
         <Destacados />

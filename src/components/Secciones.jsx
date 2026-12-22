@@ -1,5 +1,6 @@
 import { useState } from 'react'
-import { beneficios, servicios, pasos, site, waLink, destacados, paquetes, financiacion, reelTestimonio, localidades } from '../data/site'
+import { beneficios, servicios, pasos, site, waLink, destacados, kits, financiacion, avisoPrecios, reelTestimonio, localidades } from '../data/site'
+import { planes, usd, valorCuota } from '../lib/precios'
 import { paginas } from '../data/paginas'
 import { enlace } from '../lib/rutas'
 import { registrar } from '../lib/tracking'
@@ -214,27 +215,38 @@ export function Paquetes() {
   return (
     <section id="sistemas" className="seccion">
       <div className="container">
-        <h2>Sistemas que instalamos</h2>
-        <p className="subtitulo">Llave en mano: instalación, capacitación y posventa. {financiacion}</p>
+        <h2>Precios de los sistemas llave en mano</h2>
+        <p className="subtitulo">Instalación, capacitación y posventa incluidas. {financiacion}</p>
         <div className="grilla grilla--3">
-          {paquetes.map((p) => (
-            <article key={p.nombre} className="tarjeta paquete">
-              <p className="paquete__potencia">{p.potencia}</p>
-              <h3>{p.nombre}</h3>
-              <p>{p.detalle}</p>
-              <p className="ideal">{p.para}</p>
+          {kits.map((k) => (
+            <article key={k.id} className={`tarjeta paquete ${k.nuevo ? 'paquete--nuevo' : ''}`}>
+              <p className="paquete__potencia">Opción {k.id} · {k.potencia}{k.nuevo ? ' · Nuevo' : ''}</p>
+              <h3>{k.nombre}</h3>
+              <p className="paquete__precio">{usd(k.precio)} <span>en efectivo</span></p>
+              <p>{k.detalle}</p>
+              <ul className="paquete__incluye">
+                {k.incluye.map((i) => <li key={i}>{i}</li>)}
+              </ul>
+              {k.upgradeLitio && <p className="paquete__extra">Upgrade a litio: +{usd(k.upgradeLitio)} (total {usd(k.precio + k.upgradeLitio)})</p>}
+              <div className="paquete__cuotas" aria-label="Cuotas fijas en pesos">
+                {planes.map((n) => (
+                  <span key={n}><small>{n} cuotas</small>{usd(valorCuota(k, n))}</span>
+                ))}
+              </div>
               <a
                 className="btn btn--borde btn--chico-borde"
-                href={waLink(`Hola Ecoenergy! Quiero consultar precio y cuotas del sistema "${p.nombre}".`)}
+                href={waLink(`Hola Ecoenergy! Me interesa la opción ${k.id}, ${k.nombre} (${usd(k.precio)}). ¿Me pasan más info?`)}
                 target="_blank"
                 rel="noreferrer"
-                data-ubicacion={`paquete-${p.nombre}`}
+                data-ubicacion={`paquete-${k.id}`}
               >
-                Consultar precio y cuotas
+                Consultar por WhatsApp
               </a>
             </article>
           ))}
         </div>
+        <p className="paquetes__escalable">¿Necesitás más potencia o autonomía? Todos los sistemas son escalables: se pueden sumar paneles o baterías según tu demanda.</p>
+        <p className="paquetes__aviso">{avisoPrecios}</p>
       </div>
     </section>
   )

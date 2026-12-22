@@ -68,12 +68,16 @@ export const pasos = [
 
 export const preguntas = [
   {
+    p: '¿Cuánto sale instalar paneles solares?',
+    r: 'Los sistemas llave en mano van desde USD 1.280 (backup básico) hasta USD 11.870 (trifásico Deye 10 kW), con instalación, capacitación y posventa incluidas. Podés pagar en efectivo o en 6, 12 o 24 cuotas fijas en pesos con tarjeta de crédito. Los precios pueden variar sin previo aviso.',
+  },
+  {
     p: '¿Cuánto cuesta el presupuesto?',
     r: 'Nada. El presupuesto y el proyecto son gratuitos y sin compromiso.',
   },
   {
     p: '¿Cuánto puedo ahorrar?',
-    r: 'Depende de tu consumo y del tamaño del sistema. Podés hacer una estimación rápida con nuestra calculadora solar online.',
+    r: 'Depende de tu consumo y del tamaño del sistema. Cargá tu factura y tu consumo en la calculadora de arriba y te mostramos cuánto genera cada equipo.',
   },
   {
     p: '¿Funciona en días nublados?',
@@ -97,47 +101,104 @@ export const destacados = [
   { valor: '6 a 8 años', texto: 'de amortización estimada' },
 ]
 
-// Sistemas típicos que cotizamos. Sin precios: se consultan por WhatsApp.
-export const paquetes = [
+// Los 6 sistemas llave en mano con precio (presupuestos de Ecoenergy, diciembre 2026).
+// Para cambiar un precio o una cuota, editá este listado: se actualizan el banner, la calculadora y las tarjetas.
+// "cuotas" son los valores de las imágenes; si un sistema no las tiene, se calculan con "recargoCuotas".
+export const kits = [
   {
+    id: 1,
     nombre: 'Backup básico',
-    potencia: 'Respaldo',
-    detalle: 'Cubre heladera e iluminación en los cortes, con generación solar durante el día.',
-    para: 'Para no quedarte sin lo esencial',
+    potencia: 'Backup',
+    precio: 1280,
+    paneles: null,
+    panelW: 450,
+    fase: 'mono',
+    detalle: 'Respaldo para cortes de luz: cubre heladera e iluminación básica, con generación continua durante el día.',
+    incluye: ['Heladera + iluminación', '≈ 4 h de autonomía nocturna'],
+    cuotas: null,
   },
   {
-    nombre: 'Hogar chico',
+    id: 2,
+    nombre: 'Hogar chico / consumo moderado',
     potencia: '4,5 kW',
-    detalle: '4 paneles de 450 W, baterías e inverter con WiFi. Hasta 4.500 W en simultáneo: un aire u horno eléctrico, heladera e iluminación.',
-    para: 'Casa pequeña o mediana',
+    precio: 3540,
+    paneles: 4,
+    panelW: 450,
+    fase: 'mono',
+    detalle: 'Para casa pequeña o mediana: hasta 4.500 W en simultáneo, como 1 aire acondicionado u horno eléctrico + heladera e iluminación.',
+    incluye: ['4 paneles de 450 W', '2 baterías de gel', 'Inverter + módulo WiFi', 'Backup en cortes nocturnos'],
+    cuotas: { 6: 691, 12: 394, 24: 251 },
+    upgradeLitio: 400,
   },
   {
-    nombre: 'Hogar familiar',
-    potencia: '6,2 kW a 6,5 kW',
-    detalle: 'Inversor híbrido, 6 a 8 paneles y batería de litio. Consumo integral con 2 o 3 aires en simultáneo.',
-    para: 'Casa de familia o negocio',
+    id: 3,
+    nombre: 'Hogar familiar completo',
+    potencia: '6,2 kW',
+    precio: 5980,
+    paneles: 8,
+    panelW: 450,
+    fase: 'mono',
+    detalle: 'Consumo integral de una casa o negocio, con 2 o 3 aires acondicionados en simultáneo sin depender de la red.',
+    incluye: ['8 paneles de 450 W', 'Batería de litio 5,1 kWh', 'Módulo WiFi'],
+    cuotas: { 6: 1168, 12: 666, 24: 424 },
   },
   {
+    id: 4,
     nombre: 'Negocio o familia grande',
     potencia: '10 kW',
-    detalle: 'Inverter de 10 kW con batería de litio. Aires, heladeras y freezers funcionando a la vez.',
-    para: 'Comercios y casas grandes',
+    precio: 6440,
+    paneles: 8,
+    panelW: 450,
+    fase: 'mono',
+    detalle: 'Consumo integral con 2 o 3 aires acondicionados, heladeras y freezers funcionando a la vez, sin depender de la red.',
+    incluye: ['8 paneles de 450 W', 'Batería de litio 5,1 kWh', 'Inverter 10 kW + WiFi'],
+    cuotas: { 6: 1257, 12: 718, 24: 456 },
   },
   {
-    nombre: 'Trifásico',
-    potencia: '8,2 kW a 10 kW',
-    detalle: 'Sistemas híbridos trifásicos con paneles de 600 W o bifaciales N-TopCon y respaldo en litio.',
-    para: 'Instalaciones trifásicas',
+    id: 5,
+    nombre: 'Trifásico marca Ecológica',
+    potencia: '8,2 kW trifásico',
+    precio: 9800,
+    paneles: 10,
+    panelW: 600,
+    fase: 'tri',
+    nuevo: true,
+    detalle: 'Sistema híbrido trifásico de 8,2 kW con 6.000 Wp de paneles y respaldo en litio para cortes y uso nocturno.',
+    incluye: ['10 paneles de 600 W', 'Batería de litio 5,12 kWh', 'Inversor Ecológica 8,2 kW', 'Estructura y protecciones'],
+    cuotas: { 6: 1913, 12: 1092, 24: 695 },
   },
   {
-    nombre: 'Por etapas',
-    potencia: 'Escalable',
-    detalle: 'Empezás con el inversor y los paneles, y sumás baterías y más paneles a tu ritmo.',
-    para: 'Arrancar hoy y ampliar después',
+    id: 6,
+    nombre: 'Trifásico marca Deye',
+    potencia: '10 kW trifásico',
+    precio: 11870,
+    paneles: 12,
+    panelW: 620,
+    fase: 'tri',
+    nuevo: true,
+    detalle: 'Sistema llave en mano de 7.440 Wp con paneles bifaciales N-TopCon y respaldo en litio.',
+    incluye: ['12 paneles bifaciales 620 W', 'Batería de litio Deye 5,12 kWh', 'Inversor Deye 10 kW', 'Estructura y protecciones'],
+    cuotas: { 6: 2318, 12: 1323, 24: 841 },
   },
 ]
 
-export const financiacion = 'Cuotas fijas en pesos con tarjeta de crédito: 6, 12 y 24 cuotas.'
+// Valor de cada cuota sobre el precio en efectivo, sacado de las cuotas de las imágenes
+// (6 cuotas: 19,52% · 12 cuotas: 11,14% · 24 cuotas: 7,09%). Se usa solo donde no hay cuota cargada.
+export const recargoCuotas = { 6: 0.1952, 12: 0.1114, 24: 0.0709 }
+
+// Precio de cada panel que se suma a un sistema (USD, instalado) y cuántos se pueden sumar.
+// Mientras esté en null, la calculadora deja sumar paneles pero el adicional se cotiza por WhatsApp.
+export const panelExtra = { precioUSD: null, maximo: 4 }
+
+// Supuestos de la calculadora: horas de sol pico promedio en la zona y rendimiento del sistema.
+// Con 4,5 h y 80%, 1 kWp genera unos 216 kWh por bimestre.
+export const solar = { horasSol: 4.5, rendimiento: 0.8, coberturaObjetivo: 0.5 }
+
+export const avisoPrecios =
+  'Los precios pueden variar sin previo aviso. Incluyen equipos, materiales, instalación, capacitación de uso y servicio posventa. ' +
+  'Cuotas fijas en pesos con tarjeta de crédito vía Getnet (todos los bancos): el monto en USD es de referencia y la cuota en pesos se fija con el tipo de cambio del día de la compra.'
+
+export const financiacion = 'Pagalo en efectivo o en 6, 12 y 24 cuotas fijas en pesos con tarjeta de crédito (todos los bancos).'
 
 export const marcas = ['Deye', 'Trina Solar', 'Blunery', 'Taiyo', 'E-Cológica']
 
