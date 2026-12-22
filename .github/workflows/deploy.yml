@@ -31,8 +31,8 @@ jobs:
           VITE_GOOGLE_ADS_CONV_WHATSAPP: B0mSCO_rhtEdELur6LtF
           VITE_GOOGLE_ADS_CONV_FORM: OOyfCPXrhtEdELur6LtF
           VITE_GOOGLE_ADS_CONV_LLAMADA: 1QlQCPLrhtEdELur6LtF
-          # Conversión "Quiero este equipo" (botón de la calculadora). Vacía = cuenta como WhatsApp.
-          VITE_GOOGLE_ADS_CONV_EQUIPO: ${{ vars.GOOGLE_ADS_CONV_EQUIPO }}
+          # Conversión "Quiero este equipo (calculadora)". Vacía = cuenta como WhatsApp.
+          VITE_GOOGLE_ADS_CONV_EQUIPO: XMXZCIyR7dEdELur6LtF
           # Píxel de Meta (Facebook / Instagram): Settings > Secrets and variables > Actions > Variables > META_PIXEL_ID
           VITE_META_PIXEL_ID: ${{ vars.META_PIXEL_ID }}
           # Google Analytics 4 y Search Console (opcionales): Settings > Secrets and variables > Actions > Variables
